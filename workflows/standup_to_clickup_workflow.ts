@@ -23,40 +23,27 @@ const formStep = StandupToClickupWorkflow.addStep(
   Schema.slack.functions.OpenForm,
   {
     title: "Log standup to ClickUp",
-    submit_label: "Create time entries",
+    submit_label: "Log from huddle",
     interactivity: StandupToClickupWorkflow.inputs.interactivity,
     fields: {
       elements: [
         {
-          name: "clickup_team_id",
-          title: "ClickUp Team/Workspace ID",
-          type: Schema.types.string,
-          description: "Your ClickUp workspace ID (from URL or API)",
-        },
-        {
           name: "clickup_task_id",
           title: "ClickUp Standup Task ID",
           type: Schema.types.string,
-          description: "The task ID from the stand-up ticket URL (the part after /t/)",
-        },
-        {
-          name: "participants_and_durations",
-          title: "Participants and durations",
-          type: Schema.types.string,
-          long: true,
           description:
-            "One per line: @username minutes (e.g. @alice 15). Optional: add ClickUp user ID to assign that entry to them (e.g. @alice 15 12345).",
+            "Optional override. If left blank, the default standup ticket ID will be used.",
         },
       ],
-      required: ["clickup_team_id", "clickup_task_id", "participants_and_durations"],
+      required: [],
     },
   },
 );
 
 const syncStep = StandupToClickupWorkflow.addStep(SyncStandupToClickupDefinition, {
-  clickup_team_id: formStep.outputs.fields.clickup_team_id,
+  clickup_team_id: "",
   clickup_task_id: formStep.outputs.fields.clickup_task_id,
-  participants_and_durations: formStep.outputs.fields.participants_and_durations,
+  participants_and_durations: "",
 });
 
 StandupToClickupWorkflow.addStep(Schema.slack.functions.SendMessage, {
